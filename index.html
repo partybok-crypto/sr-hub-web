@@ -57,6 +57,7 @@ h2{font-size:16px;margin:24px 0 10px}h2 small{font-weight:400;color:var(--sub)}
     <div class="seg" id="view"><button data-v="cards" class="on">바로가기</button><button data-v="flow">업무 흐름</button></div>
     <div class="seg" id="theme"><button data-t="light">밝게</button><button data-t="dark">어둡게</button></div>
   </div>
+  <input id="q" type="search" placeholder="이름으로 찾기" style="width:100%;margin-top:12px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit">
   <main id="main"></main>
 </div>
 <script>
@@ -65,14 +66,24 @@ const BASE = [
   ['hub','쿠팡 서플라이어 허브','발주 확인·확정','🛒','발주·구매','https://supplier.coupang.com/'],
   ['verdict','발주 판정 v2','상품코드 붙여넣기','✅','발주·구매',''],
   ['po','발주 시트 · 단가표','구매처·단가·마진','🏷️','발주·구매',''],
+  ['buylog','구매대장','2018년부터 구매 이력','🧾','발주·구매',''],
+  ['sourcing','SR 의류소싱','상품 소싱·견적 비교','👕','발주·구매',''],
   ['bonded','반출관리','해상 화물·보세 반출','🚢','수입·재고',''],
+  ['sea','해상운임 정리표','운임 청구 검증','⚓','수입·재고',''],
   ['stock','재고관리','창고 재고','📦','수입·재고',''],
   ['logen','로젠택배','출고 실적','🚚','수입·재고','https://logis.ilogen.com/common/html/main.html'],
+  ['shiplog','출고대장','2018년 12월부터 출고 이력','📋','수입·재고',''],
   ['board','현황판','손익·정산리스트','📊','정산·재무',''],
   ['all','통합 시트','재무·정산·발주·택배','🗂️','정산·재무',''],
   ['cn','중국 출퇴근','지사 출퇴근 기록','🕘','중국지사',''],
+  ['s1688','1688','중국 도매 구매','🏭','연관 서비스','https://www.1688.com/'],
+  ['taobao','타오바오','중국 구매','🛍️','연관 서비스','https://www.taobao.com/'],
+  ['alipay','알리페이','중국 결제 내역','💴','연관 서비스','https://www.alipay.com/'],
+  ['unipass','유니패스','통관 진행 조회','🛃','연관 서비스','https://unipass.customs.go.kr/'],
+  ['lotte','롯데택배','국내 배송 조회','🚛','연관 서비스','https://www.lotteglogis.com/'],
+  ['hometax','홈택스','세금계산서·신고','🧮','연관 서비스','https://hometax.go.kr/'],
 ];
-const FLOW = [['① 발주',['hub','verdict']],['② 구매·원가',['po']],['③ 수입·통관',['bonded']],['④ 재고·출고',['stock','logen']],['⑤ 정산·재무',['board','all']]];
+const FLOW = [['① 소싱·발주',['sourcing','hub','verdict']],['② 구매·원가',['po','s1688','taobao','alipay','buylog']],['③ 수입·통관',['bonded','sea','unipass']],['④ 재고·출고',['stock','logen','lotte','shiplog']],['⑤ 정산·재무',['board','all','hometax']]];
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem('srhub_' + k)) ?? d } catch { return d } };
 const save = (k, v) => localStorage.setItem('srhub_' + k, JSON.stringify(v));
 let fav = load('fav', ['verdict','stock','bonded']), recent = load('recent', []), mine = load('mine', []);
@@ -82,7 +93,12 @@ const items = () => BASE.concat(mine).map(([id,name,desc,icon,group,url,img]) =>
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function link(it) {
   const a = el('a'); a.href = it.url || '#'; a.target = '_blank'; a.rel = 'noopener';
+  if (it.url.startsWith('run:')) { a.href = '#'; a.removeAttribute('target'); }
   a.addEventListener('click', e => { if (!it.url) { e.preventDefault(); return alert('연결 설정 링크를 한 번 열어 주세요.'); } recent = [it.id, ...recent.filter(x => x !== it.id)].slice(0, 6); save('recent', recent); setTimeout(render, 100); });
+  if (it.url.startsWith('run:')) a.addEventListener('click', e => {
+    e.preventDefault();
+    fetch('/api/run/' + it.url.slice(4), {method: 'POST', headers: {'X-App': 'pbf'}}).then(r => { if (!r.ok) throw 0; }).catch(() => alert(it.name + ' 실행에 실패했습니다.'));
+  });
   return a;
 }
 function card(it) {
@@ -113,6 +129,8 @@ function render() {
     }
     return main.append(f);
   }
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  if (q) return section(main, '찾은 결과', all.filter(i => `${i.name} ${i.desc} ${i.group}`.toLowerCase().includes(q)));
   const groups = [...new Set(all.map(i => i.group))], chips = el('div', 'chips');
   for (const g of ['전체', ...groups]) { const b = el('button', 'chip' + (g === cat ? ' on' : ''), g); b.onclick = () => { cat = g; render(); }; chips.append(b); }
   main.append(chips);
@@ -136,6 +154,7 @@ document.getElementById('add').onclick = () => {
   if (!/^https?:\/\//i.test(url)) return alert('http 로 시작하는 주소를 넣어 주세요.');
   mine.push(['my' + Date.now(), name, '직접 추가', '🔗', '기타', url]); save('mine', mine); render();
 };
+document.getElementById('q').oninput = render;
 setTheme(load('theme', 'dark')); render();
 // 연결 설정 링크(#s=...)를 열면 사내 주소를 이 브라우저에만 저장한다
 if (location.hash.startsWith('#s=')) {
