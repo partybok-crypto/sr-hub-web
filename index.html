@@ -103,7 +103,7 @@ function link(it) {
 }
 function card(it) {
   const c = el('div', 'card'), a = link(it), t = el('div', 'thumb', it.icon), n = el('div', 'nm');
-  if (0) { const i = new Image(); i.alt = ''; i.onload = () => t.replaceChildren(i); i.src = `/static/thumbs/${it.img}.png`; }
+  if (["alipay", "hometax", "lotte", "s1688", "taobao", "unipass"].includes(it.id)) { const i = new Image(); i.alt = ''; i.onload = () => t.replaceChildren(i); i.src = `thumbs/${it.id}.png`; }
   n.append(el('b', '', it.name), el('small', '', it.desc)); a.append(t, n); c.append(a);
   if (it.url in status) c.append(el('span', 'dot ' + (status[it.url] ? 'ok' : 'down')));
   const s = el('button', 'star' + (fav.includes(it.id) ? ' on' : ''), fav.includes(it.id) ? '★' : '☆'); s.title = '자주 쓰는 것으로 지정';
