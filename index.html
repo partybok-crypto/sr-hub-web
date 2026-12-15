@@ -88,7 +88,7 @@ const BASE = [
   ['box','박스측정','크기·부피 측정, 택배비 예상','📏','수입·재고','local:'],
   ['logen','로젠택배','출고 실적','🚚','수입·재고','https://logis.ilogen.com/common/html/main.html'],
   ['shiplog','출고대장','2018년 12월부터 출고 이력','📋','수입·재고',''],
-  ['fin','파티복 재무','현금흐름·받을 돈','💰','정산·재무','local:'],
+  ['fin','파티복 재무','현금흐름·받을 돈·대출','💰','정산·재무','local:'],
   ['rec','누적 기록','결정·확인한 내용','📒','정산·재무','local:'],
   ['board','현황판','손익·정산리스트','📊','정산·재무',''],
   ['all','통합 시트','재무·정산·발주·택배','🗂️','정산·재무',''],
@@ -163,7 +163,7 @@ function link(it) {
 }
 function card(it) {
   const c = el('div', 'card'), a = link(it), t = el('div', 'thumb', it.icon), n = el('div', 'nm');
-  if (["alipay", "aliprice", "apify", "bland", "ecdata", "elim", "elimbill", "gcloud", "hometax", "lotte", "open1688", "order1688", "otc", "railway", "s1688", "solapi", "tailscale", "taobao", "tmapi", "unipass", "utransfer"].includes(it.id)) { const i = new Image(); i.alt = ''; i.onload = () => t.replaceChildren(i); i.src = `thumbs/${it.id}.png`; }
+  if (["alipay", "aliprice", "apify", "basis", "bland", "board", "bonded", "changed", "cn", "ecdata", "elim", "elimbill", "fin", "gcloud", "hometax", "judge", "lotte", "open1688", "optimize", "order1688", "otc", "po", "railway", "rec", "replace", "review", "reviewweb", "s1688", "savings", "ship", "slack", "solapi", "solcost", "solution", "sourcing", "stock", "tailscale", "taobao", "tmapi", "todo", "track", "unipass", "utransfer", "verdict", "w_cnio", "w_import", "w_out", "w_pay", "w_ship", "w_stock"].includes(it.id)) { const i = new Image(); i.alt = ''; i.onload = () => t.replaceChildren(i); i.src = `thumbs/${it.id}.png`; }
   n.append(el('b', '', it.name), el('small', '', it.desc)); a.append(t, n); c.append(a);
   if (it.url in status) c.append(el('span', 'dot ' + (status[it.url] ? 'ok' : 'down')));
   const s = el('button', 'star' + (fav.includes(it.id) ? ' on' : ''), fav.includes(it.id) ? '★' : '☆'); s.title = '자주 쓰는 것으로 지정';
