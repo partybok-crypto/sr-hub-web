@@ -64,18 +64,43 @@ h2{font-size:16px;margin:24px 0 10px}h2 small{font-weight:400;color:var(--sub)}
 // [id, 이름, 설명, 아이콘, 분류, 주소, 썸네일]
 const BASE = [
   ['hub','쿠팡 서플라이어 허브','발주 확인·확정','🛒','발주·구매','https://supplier.coupang.com/'],
+  ['baljoo','쿠팡 자동 발주','발주 SKU 받아 발주 시트 반영','🤖','발주·구매','local:'],
   ['verdict','발주 판정 v2','상품코드 붙여넣기','✅','발주·구매',''],
   ['po','발주 시트 · 단가표','구매처·단가·마진','🏷️','발주·구매',''],
   ['buylog','구매대장','2018년부터 구매 이력','🧾','발주·구매',''],
   ['sourcing','SR 의류소싱','상품 소싱·견적 비교','👕','발주·구매',''],
+  ['review','발주 검토 프로그램','결제 검토·상품 검색·발주서 검토','🔎','발주 프로그램','local:'],
+  ['judge','후보 판정','대체·더 싼 판매처 맞다/아니다','⚖️','발주 프로그램','local:'],
+  ['optimize','단가표 최적화','죽은 링크·더 싼 곳 찾기','📉','발주 프로그램','local:'],
+  ['replace','대체 판매처','죽은 링크 후보 보기','🔁','발주 프로그램','local:'],
+  ['savings','구매 성과','절감액 계산','📈','발주 프로그램','local:'],
+  ['solution','솔루션·결제 현황','Elim·TMAPI 비용과 상태','💳','발주 프로그램','local:'],
+  ['poup','발주서 업데이트','서플라이어 허브 → 발주 SKU (자동 10:50·14:00·17:50)','⏱️','발주 프로그램','local:'],
+  ['reviewweb','발주 검토 웹','밖에서 보는 테스트판','🌐','발주 프로그램','local:'],
+  ['basis','성과 기준가','발주 판정 v2 탭','📌','발주 프로그램',''],
+  ['changed','판매처 변경 내역','발주 판정 v2 탭','🔀','발주 프로그램',''],
+  ['solcost','솔루션 비용','발주 판정 v2 탭','🧾','발주 프로그램',''],
+  ['ship','주문·배송 받기','타오바오·1688·로젠·롯데 수집','📥','수입·재고','local:'],
+  ['track','배송조회','송장번호로 찾기·지연 확인','🔍','수입·재고','local:'],
   ['bonded','반출관리','해상 화물·보세 반출','🚢','수입·재고',''],
   ['sea','해상운임 정리표','운임 청구 검증','⚓','수입·재고',''],
   ['stock','재고관리','창고 재고','📦','수입·재고',''],
+  ['box','박스측정','크기·부피 측정, 택배비 예상','📏','수입·재고','local:'],
   ['logen','로젠택배','출고 실적','🚚','수입·재고','https://logis.ilogen.com/common/html/main.html'],
   ['shiplog','출고대장','2018년 12월부터 출고 이력','📋','수입·재고',''],
+  ['fin','파티복 재무','현금흐름·받을 돈','💰','정산·재무','local:'],
+  ['rec','누적 기록','결정·확인한 내용','📒','정산·재무','local:'],
   ['board','현황판','손익·정산리스트','📊','정산·재무',''],
   ['all','통합 시트','재무·정산·발주·택배','🗂️','정산·재무',''],
+  ['tax','홈택스 업무','홈택스 자료 자동 수집','🏛️','정산·재무','local:'],
   ['cn','중국 출퇴근','지사 출퇴근 기록','🕘','중국지사',''],
+  ['cnapp','출퇴근 앱','안드로이드 앱 · 기록 시트','📱','중국지사','local:'],
+  ['deck','리모트 덱','Claude 세션·버튼 원격 실행','🎛️','PC·도구','local:'],
+  ['widget','업무 위젯 관리','JARVIS 아이폰 위젯','🧩','PC·도구','local:'],
+  ['vpn','VPN 개발','VPN 폴더에서 Claude','🛠️','PC·도구','local:'],
+  ['usvpnon','미국 VPN 켜기','전체 인터넷이 미국 경유','🇺🇸','PC·도구','local:'],
+  ['usvpnoff','미국 VPN 끄기','원래 연결로 복귀','⏹️','PC·도구','local:'],
+  ['srai','SR 전체 Claude','SR 폴더에서 열기','💬','PC·도구','local:'],
   ['s1688','1688','중국 도매 구매','🏭','연관 서비스','https://www.1688.com/'],
   ['taobao','타오바오','중국 구매','🛍️','연관 서비스','https://www.taobao.com/'],
   ['alipay','알리페이','중국 결제 내역','💴','연관 서비스','https://www.alipay.com/'],
@@ -97,10 +122,28 @@ const BASE = [
   ['tailscale','Tailscale','휴대폰에서 PC 접속','🔐','연관 서비스','https://login.tailscale.com/admin/machines'],
   ['solapi','솔라피','문자 알림','✉️','연관 서비스','https://console.solapi.com/'],
   ['bland','Bland.ai','전화 알림','📞','연관 서비스','https://app.bland.ai/'],
+  ['slack','Slack','입금 알림','#️⃣','연관 서비스',''],
   ['bolta','볼타','세금계산서 발행 API','🧾','연관 서비스','https://bolta.io/api-integration/tax-invoice'],
   ['utransfer','유트랜스퍼','해외송금','🌏','연관 서비스','https://www.utransfer.com/'],
+  ['remote','SR 원격지원','VPN 접속 상태에서','🖥️','PC·도구',''],
+  ['todo','업무 할일','JARVIS 위젯 웹','✔️','PC·도구',''],
+  ['seaai','해상운임 검증 (Claude)','검증 작업 대화','🧠','수입·재고',''],
+  ['w_pay','결제요청','총무','💸','업무 시트',''],
+  ['w_card','카드','카드 내역','💳','업무 시트',''],
+  ['w_channel','채널','채널 정보','📡','업무 시트',''],
+  ['w_stock','전사재고','전 창고 재고','🗃️','업무 시트',''],
+  ['w_quick','신속재고','빠른 재고 확인','⚡','업무 시트',''],
+  ['w_cnio','지사 입출고','중국지사','🚢','업무 시트',''],
+  ['w_cn','중국지사','지사 관리','🇨🇳','업무 시트',''],
+  ['w_import','수입현황','수입 진행','🌊','업무 시트',''],
+  ['w_doc','수입서류 변환','서류 양식','📑','업무 시트',''],
+  ['w_out','본사출고','본사 출고','📤','업무 시트',''],
+  ['w_order','출고지시서 변환','출고 양식','🔄','업무 시트',''],
+  ['w_ship','쉽먼트','쿠팡 쉽먼트','📦','업무 시트',''],
+  ['w_event','행사관리','현황판','🎉','업무 시트',''],
+  ['w_client','개인고객','개인 주문','🙋','업무 시트',''],
 ];
-const FLOW = [['① 소싱·발주',['sourcing','hub','verdict']],['② 구매·원가',['po','elim','tmapi','s1688','taobao','alipay','buylog']],['③ 수입·통관',['bonded','sea','unipass']],['④ 재고·출고',['stock','logen','lotte','shiplog']],['⑤ 정산·재무',['board','all','hometax']]];
+const FLOW = [['① 소싱·발주',['sourcing','hub','baljoo','verdict','poup','review']],['② 구매·원가',['po','optimize','judge','elim','tmapi','s1688','taobao','alipay','buylog']],['③ 수입·통관',['ship','track','bonded','sea','unipass']],['④ 재고·출고',['stock','box','logen','lotte','shiplog']],['⑤ 정산·재무',['fin','board','all','tax','hometax','rec']]];
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem('srhub_' + k)) ?? d } catch { return d } };
 const save = (k, v) => localStorage.setItem('srhub_' + k, JSON.stringify(v));
 let fav = load('fav', ['verdict','stock','bonded']), recent = load('recent', []), mine = load('mine', []);
@@ -111,7 +154,7 @@ function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.
 function link(it) {
   const a = el('a'); a.href = it.url || '#'; a.target = '_blank'; a.rel = 'noopener';
   if (it.url.startsWith('run:')) { a.href = '#'; a.removeAttribute('target'); }
-  a.addEventListener('click', e => { if (!it.url) { e.preventDefault(); return alert('연결 설정 링크를 한 번 열어 주세요.'); } recent = [it.id, ...recent.filter(x => x !== it.id)].slice(0, 6); save('recent', recent); setTimeout(render, 100); });
+  a.addEventListener('click', e => { if (it.url === 'local:') { e.preventDefault(); return alert('이 PC의 업무 허브에서만 열립니다.'); } if (!it.url) { e.preventDefault(); return alert('연결 설정 링크를 한 번 열어 주세요.'); } recent = [it.id, ...recent.filter(x => x !== it.id)].slice(0, 6); save('recent', recent); setTimeout(render, 100); });
   if (it.url.startsWith('run:')) a.addEventListener('click', e => {
     e.preventDefault();
     fetch('/api/run/' + it.url.slice(4), {method: 'POST', headers: {'X-App': 'pbf'}}).then(r => { if (!r.ok) throw 0; }).catch(() => alert(it.name + ' 실행에 실패했습니다.'));
