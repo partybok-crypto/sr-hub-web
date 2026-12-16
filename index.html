@@ -65,6 +65,7 @@ h2{font-size:16px;margin:24px 0 10px}h2 small{font-weight:400;color:var(--sub)}
 const BASE = [
   ['hub','쿠팡 서플라이어 허브','발주 확인·확정','🛒','발주·소싱','https://supplier.coupang.com/'],
   ['baljoo','쿠팡 자동 발주','발주 SKU 받아 발주 시트 반영','🤖','발주·소싱','local:'],
+  ['shipauto','발주확정·쉽먼트 자동화','녹화·재생 도구 폴더 (개발 중)','🎬','발주·소싱','local:'],
   ['poup','발주서 업데이트','서플라이어 허브 → 발주 SKU (자동 10:50·14:00·17:50)','⏱️','발주·소싱','local:'],
   ['sourcing','SR 의류소싱','상품 소싱·견적 비교','👕','발주·소싱',''],
   ['verdict','발주 판정 v2','상품코드 붙여넣기','✅','발주·소싱',''],
@@ -74,12 +75,15 @@ const BASE = [
   ['solcost','솔루션 비용','발주 판정 v2 탭','🧾','발주·소싱',''],
   ['buylog','구매대장','2018년부터 구매 이력','🧾','발주·소싱',''],
   ['review','발주 검토 프로그램','결제 검토·상품 검색·발주서 검토','🔎','단가표·판매처','local:'],
+  ['catalog','전체 상품','단가표 전체를 사진으로 보기','🖼️','단가표·판매처','local:'],
+  ['history','구매 이력','팀원 구매 결과 대조','🗂️','단가표·판매처','local:'],
   ['optimize','단가표 최적화','죽은 링크·더 싼 곳 찾기','📉','단가표·판매처','local:'],
   ['judge','후보 판정','대체·더 싼 판매처 맞다/아니다','⚖️','단가표·판매처','local:'],
   ['replace','대체 판매처','죽은 링크 후보 보기','🔁','단가표·판매처','local:'],
   ['savings','구매 성과','절감액 계산','📈','단가표·판매처','local:'],
   ['solution','솔루션·결제 현황','Elim·TMAPI 비용과 상태','💳','단가표·판매처','local:'],
   ['reviewweb','발주 검토 웹','밖에서 보는 테스트판','🌐','단가표·판매처','local:'],
+  ['reviewall','발주 검토 (밖에서·전체 기능)','이 PC 실시간 · 임시 주소','🛰️','단가표·판매처',''],
   ['s1688','1688','중국 도매 구매','🏭','중국 구매·결제','https://www.1688.com/'],
   ['taobao','타오바오','중국 구매','🛍️','중국 구매·결제','https://www.taobao.com/'],
   ['alipay','알리페이','중국 결제 내역','💴','중국 구매·결제','https://www.alipay.com/'],
@@ -101,6 +105,11 @@ const BASE = [
   ['w_import','수입현황','수입 진행','🌊','수입·통관',''],
   ['w_doc','수입서류 변환','서류 양식','📑','수입·통관',''],
   ['track','배송조회','송장번호로 찾기·지연 확인','🔍','배송·출고','local:'],
+  ['trackweb','배송조회 (밖에서)','읽기 전용 시험판','📡','배송·출고',''],
+  ['logistics','배송현황 물류 화면','중국→지사·국내 택배·요금표 (인터넷)','🛰️','배송·출고',''],
+  ['cperr','쿠팡 입고오류','회송·수량 오류, 회수 기한','🚨','배송·출고',''],
+  ['cpstats','입고오류 집계','센터·사유·월별','📊','배송·출고',''],
+  ['supmap','거래처 지도','판매자 지역·실제 출발지','🗺️','중국 구매·결제',''],
   ['box','박스측정','크기·부피 측정, 택배비 예상','📏','배송·출고','local:'],
   ['logen','로젠택배','출고 실적','🚚','배송·출고','https://logis.ilogen.com/common/html/main.html'],
   ['lotte','롯데택배','국내 배송 조회','🚛','배송·출고','https://www.lotteglogis.com/'],
@@ -109,9 +118,11 @@ const BASE = [
   ['w_order','출고지시서 변환','출고 양식','🔄','배송·출고',''],
   ['w_ship','쉽먼트','쿠팡 쉽먼트','📦','배송·출고',''],
   ['stock','재고관리','창고 재고','📦','재고',''],
+  ['printst','라벨 인쇄 스테이션','재고관리 인쇄 화면','🖨️','재고',''],
   ['w_stock','전사재고','전 창고 재고','🗃️','재고',''],
   ['w_quick','신속재고','빠른 재고 확인','⚡','재고',''],
   ['fin','파티복 재무','현금흐름·받을 돈·대출','💰','재무·정산','local:'],
+  ['finweb','파티복 재무 (밖에서)','읽기 전용 시험판','🌍','재무·정산',''],
   ['rec','누적 기록','결정·확인한 내용','📒','재무·정산','local:'],
   ['board','현황판','손익·정산리스트','📊','재무·정산',''],
   ['all','통합 시트','재무·정산·발주·택배','🗂️','재무·정산',''],
@@ -122,6 +133,7 @@ const BASE = [
   ['w_pay','결제요청','총무','💸','재무·정산',''],
   ['w_card','카드','카드 내역','💳','재무·정산',''],
   ['cn','중국 출퇴근','지사 출퇴근 기록','🕘','중국지사',''],
+  ['cnstatus','출퇴근 상태 점검','태블릿 시계 오차 등','🩺','중국지사',''],
   ['cnapp','출퇴근 앱','안드로이드 앱 · 기록 시트','📱','중국지사','local:'],
   ['w_cn','중국지사','지사 관리','🇨🇳','중국지사',''],
   ['w_cnio','지사 입출고','중국지사','🚢','중국지사',''],
@@ -163,7 +175,7 @@ function link(it) {
 }
 function card(it) {
   const c = el('div', 'card'), a = link(it), t = el('div', 'thumb', it.icon), n = el('div', 'nm');
-  if (["alipay", "aliprice", "apify", "basis", "bland", "board", "bonded", "changed", "cn", "ecdata", "elim", "elimbill", "fin", "gcloud", "hometax", "judge", "lotte", "open1688", "optimize", "order1688", "otc", "po", "railway", "rec", "replace", "review", "reviewweb", "s1688", "savings", "ship", "slack", "solapi", "solcost", "solution", "sourcing", "stock", "tailscale", "taobao", "tmapi", "todo", "track", "unipass", "utransfer", "verdict", "w_cnio", "w_import", "w_out", "w_pay", "w_ship", "w_stock"].includes(it.id)) { const i = new Image(); i.alt = ''; i.onload = () => t.replaceChildren(i); i.src = `thumbs/${it.id}.png`; }
+  if (["alipay", "aliprice", "apify", "basis", "bland", "board", "bonded", "catalog", "changed", "cn", "cnstatus", "cperr", "cpstats", "ecdata", "elim", "elimbill", "fin", "finweb", "gcloud", "history", "hometax", "judge", "logistics", "lotte", "open1688", "optimize", "order1688", "otc", "po", "printst", "railway", "rec", "replace", "review", "reviewall", "reviewweb", "s1688", "savings", "ship", "slack", "solapi", "solcost", "solution", "sourcing", "stock", "supmap", "tailscale", "taobao", "tmapi", "todo", "track", "trackweb", "unipass", "utransfer", "verdict", "w_cnio", "w_import", "w_out", "w_pay", "w_ship", "w_stock"].includes(it.id)) { const i = new Image(); i.alt = ''; i.onload = () => t.replaceChildren(i); i.src = `thumbs/${it.id}.png`; }
   n.append(el('b', '', it.name), el('small', '', it.desc)); a.append(t, n); c.append(a);
   if (it.url in status) c.append(el('span', 'dot ' + (status[it.url] ? 'ok' : 'down')));
   const s = el('button', 'star' + (fav.includes(it.id) ? ' on' : ''), fav.includes(it.id) ? '★' : '☆'); s.title = '자주 쓰는 것으로 지정';
