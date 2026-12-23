@@ -88,6 +88,9 @@ const BASE = [
   ['taobao','타오바오','중국 구매','🛍️','중국 구매·결제','https://www.taobao.com/'],
   ['alipay','알리페이','중국 결제 내역','💴','중국 구매·결제','https://www.alipay.com/'],
   ['order1688','1688 구매 내역','주문 목록','📜','중국 구매·결제','https://trade.1688.com/order/buyer_order_list.htm'],
+  ['taoworld','타오월드','중국 배송대행·구매대행','🌐','중국 구매·결제','https://www.taoworld.co.kr/'],
+  ['alibaba','알리바바 국제','해외 도매·계정','🌏','중국 구매·결제','https://www.alibaba.com/'],
+  ['tbglobal','타오바오 글로벌 유통사','가입·심사 화면','🛂','중국 구매·결제','https://distributor.taobao.global/apps/user/register/review'],
   ['elim','Elim','타오바오 사진 검색 (API 키)','🔑','검색·가격 API','https://in.elim.asia/#/api-keys/list'],
   ['elimbill','Elim 결제','크레딧·청구','💳','검색·가격 API','https://in.elim.asia/#/billing/index'],
   ['tmapi','TMAPI','1688 사진 검색·가격 조회','🔌','검색·가격 API','https://console.tmapi.io/'],
@@ -97,11 +100,18 @@ const BASE = [
   ['ecdata','ecommercedataapi','미사용 대안','🧪','검색·가격 API','https://ecommercedataapi.com/pricing'],
   ['otc','OTCommerce','미사용 대안','🧪','검색·가격 API','https://otcommerce.com'],
   ['aliprice','AliPrice','이미지 검색 (미사용)','🧪','검색·가격 API','https://www.aliprice.com/img/search'],
+  ['apify2','Apify 이미지 스크레이퍼','미사용 대안','🧪','검색·가격 API','https://apify.com/devcake/scraper-by-image'],
+  ['api99','99API','중국 API 장터 (보류)','🧪','검색·가격 API','https://www.99api.com/'],
+  ['ecapi','喵有券 ecapi','타오바오 제휴 상품·쿠폰 조회 (해당 없음)','🧪','검색·가격 API','https://www.ecapi.cn/'],
+  ['aliimg','알리바바 클라우드 Image Search','자기 이미지 라이브러리 검색 (해당 없음)','🧪','검색·가격 API','https://www.alibabacloud.com/product/image-search'],
+  ['firecrawl','Firecrawl','웹 조회·스크랩 (1688 조회 시험)','🔥','검색·가격 API','https://www.firecrawl.dev/'],
   ['ship','주문·배송 받기','타오바오·1688·로젠·롯데 수집','📥','수입·통관','local:'],
   ['bonded','반출관리','해상 화물·보세 반출','🚢','수입·통관',''],
   ['sea','해상운임 정리표','운임 청구 검증','⚓','수입·통관',''],
   ['seaai','해상운임 검증 (Claude)','검증 작업 대화','🧠','수입·통관',''],
   ['unipass','유니패스','통관 진행 조회','🛃','수입·통관','https://unipass.customs.go.kr/'],
+  ['kdniao','快递鸟 KDNiao','중통 국내 송장 추적 API','📮','수입·통관','https://biz.kdniao.com/'],
+  ['t17','17TRACK','중국 송장 자동 추적','🛰️','수입·통관','https://www.17track.net/'],
   ['w_import','수입현황','수입 진행','🌊','수입·통관',''],
   ['w_doc','수입서류 변환','서류 양식','📑','수입·통관',''],
   ['track','배송조회','송장번호로 찾기·지연 확인','🔍','배송·출고','local:'],
@@ -130,6 +140,8 @@ const BASE = [
   ['hometax','홈택스','세금계산서·신고','🧮','재무·정산','https://hometax.go.kr/'],
   ['bolta','볼타','세금계산서 발행 API','🧾','재무·정산','https://bolta.io/api-integration/tax-invoice'],
   ['utransfer','유트랜스퍼','해외송금','🌏','재무·정산','https://www.utransfer.com/'],
+  ['bankapi','BankAPI','농협 입출금 자동 조회','🏦','재무·정산','https://bankapi.co.kr/'],
+  ['smartstore','스마트스토어 센터','네이버 판매자 센터','🛒','재무·정산','https://sell.smartstore.naver.com/'],
   ['w_pay','결제요청','총무','💸','재무·정산',''],
   ['w_card','카드','카드 내역','💳','재무·정산',''],
   ['cn','중국 출퇴근','지사 출퇴근 기록','🕘','중국지사',''],
@@ -153,6 +165,9 @@ const BASE = [
   ['tailscale','Tailscale','휴대폰에서 PC 접속','🔐','서버·알림','https://login.tailscale.com/admin/machines'],
   ['solapi','솔라피','문자 알림','✉️','서버·알림','https://console.solapi.com/'],
   ['bland','Bland.ai','전화 알림','📞','서버·알림','https://app.bland.ai/'],
+  ['brevo','Brevo','반출관리 알림 메일 발송','📧','서버·알림','https://app.brevo.com/'],
+  ['navermail','네이버 메일','쿠팡 입고오류·관세사 메일 수집 계정','✉️','서버·알림','https://mail.naver.com/'],
+  ['github','GitHub','프로그램 코드 저장소','🐙','서버·알림','https://github.com/partybok-crypto?tab=repositories'],
   ['slack','Slack','입금 알림','#️⃣','서버·알림',''],
 ];
 const FLOW = [['① 소싱·발주',['sourcing','hub','baljoo','verdict','poup','review']],['② 구매·원가',['po','optimize','judge','elim','tmapi','s1688','taobao','alipay','buylog']],['③ 수입·통관',['ship','track','bonded','sea','unipass']],['④ 재고·출고',['stock','box','logen','lotte','shiplog']],['⑤ 정산·재무',['fin','board','all','tax','hometax','rec']]];
@@ -175,7 +190,7 @@ function link(it) {
 }
 function card(it) {
   const c = el('div', 'card'), a = link(it), t = el('div', 'thumb', it.icon), n = el('div', 'nm');
-  if (["alipay", "aliprice", "apify", "basis", "bland", "board", "bonded", "catalog", "changed", "cn", "cnstatus", "cperr", "cpstats", "ecdata", "elim", "elimbill", "fin", "finweb", "gcloud", "history", "hometax", "judge", "logistics", "lotte", "open1688", "optimize", "order1688", "otc", "po", "printst", "railway", "rec", "replace", "review", "reviewall", "reviewweb", "s1688", "savings", "ship", "slack", "solapi", "solcost", "solution", "sourcing", "stock", "supmap", "tailscale", "taobao", "tmapi", "todo", "track", "trackweb", "unipass", "utransfer", "verdict", "w_cnio", "w_import", "w_out", "w_pay", "w_ship", "w_stock"].includes(it.id)) { const i = new Image(); i.alt = ''; i.onload = () => t.replaceChildren(i); i.src = `thumbs/${it.id}.png`; }
+  if (["aliimg", "alipay", "aliprice", "api99", "apify", "apify2", "bankapi", "basis", "bland", "board", "bonded", "brevo", "catalog", "changed", "cn", "cnstatus", "cperr", "cpstats", "ecapi", "ecdata", "elim", "elimbill", "fin", "finweb", "firecrawl", "gcloud", "github", "history", "hometax", "judge", "kdniao", "logistics", "lotte", "navermail", "open1688", "optimize", "order1688", "otc", "po", "printst", "railway", "rec", "replace", "review", "reviewall", "reviewweb", "s1688", "savings", "ship", "slack", "smartstore", "solapi", "solcost", "solution", "sourcing", "stock", "supmap", "t17", "tailscale", "taobao", "taoworld", "tbglobal", "tmapi", "todo", "track", "trackweb", "unipass", "utransfer", "verdict", "w_cnio", "w_import", "w_out", "w_pay", "w_ship", "w_stock"].includes(it.id)) { const i = new Image(); i.alt = ''; i.onload = () => t.replaceChildren(i); i.src = `thumbs/${it.id}.png`; }
   n.append(el('b', '', it.name), el('small', '', it.desc)); a.append(t, n); c.append(a);
   if (it.url in status) c.append(el('span', 'dot ' + (status[it.url] ? 'ok' : 'down')));
   const s = el('button', 'star' + (fav.includes(it.id) ? ' on' : ''), fav.includes(it.id) ? '★' : '☆'); s.title = '자주 쓰는 것으로 지정';
