@@ -65,7 +65,8 @@ h2{font-size:16px;margin:24px 0 10px}h2 small{font-weight:400;color:var(--sub)}
 const BASE = [
   ['hub','쿠팡 서플라이어 허브','발주 확인·확정','🛒','발주·소싱','https://supplier.coupang.com/'],
   ['baljoo','쿠팡 자동 발주','발주 SKU 받아 발주 시트 반영','🤖','발주·소싱','local:'],
-  ['shipauto','발주확정·쉽먼트 자동화','녹화·재생 도구 폴더 (개발 중)','🎬','발주·소싱','local:'],
+  ['orderapp','쿠팡 발주 관리','발주·발주검토·발주확정 · 단가표 연동','📋','발주·소싱','local:'],
+  ['orderguide','발주 업무 흐름','여섯 단계 처리 기준·담당 세션','🧭','발주·소싱','local:'],
   ['poup','발주서 업데이트','서플라이어 허브 → 발주 SKU (자동 10:50·14:00·17:50)','⏱️','발주·소싱','local:'],
   ['sourcing','SR 의류소싱','상품 소싱·견적 비교','👕','발주·소싱',''],
   ['verdict','발주 판정 v2','상품코드 붙여넣기','✅','발주·소싱',''],
@@ -88,7 +89,6 @@ const BASE = [
   ['taobao','타오바오','중국 구매','🛍️','중국 구매·결제','https://www.taobao.com/'],
   ['alipay','알리페이','중국 결제 내역','💴','중국 구매·결제','https://www.alipay.com/'],
   ['order1688','1688 구매 내역','주문 목록','📜','중국 구매·결제','https://trade.1688.com/order/buyer_order_list.htm'],
-  ['taoworld','타오월드','중국 배송대행·구매대행','🌐','중국 구매·결제','https://www.taoworld.co.kr/'],
   ['alibaba','알리바바 국제','해외 도매·계정','🌏','중국 구매·결제','https://www.alibaba.com/'],
   ['tbglobal','타오바오 글로벌 유통사','가입·심사 화면','🛂','중국 구매·결제','https://distributor.taobao.global/apps/user/register/review'],
   ['elim','Elim','타오바오 사진 검색 (API 키)','🔑','검색·가격 API','https://in.elim.asia/#/api-keys/list'],
@@ -100,6 +100,8 @@ const BASE = [
   ['ecdata','ecommercedataapi','미사용 대안','🧪','검색·가격 API','https://ecommercedataapi.com/pricing'],
   ['otc','OTCommerce','미사용 대안','🧪','검색·가격 API','https://otcommerce.com'],
   ['aliprice','AliPrice','이미지 검색 (미사용)','🧪','검색·가격 API','https://www.aliprice.com/img/search'],
+  ['daji','다지 DAJI','1688 상품 상세·SKU 가격 조회 (하루 25회)','🧮','검색·가격 API','https://www.dajisaas.com/'],
+  ['taoworld','타오월드 (TAOWORLD)','타오바오 해외 공급 플랫폼 · 사진 검색·옵션 가격','🌐','검색·가격 API','https://world.taobao.com/'],
   ['apify2','Apify 이미지 스크레이퍼','미사용 대안','🧪','검색·가격 API','https://apify.com/devcake/scraper-by-image'],
   ['api99','99API','중국 API 장터 (보류)','🧪','검색·가격 API','https://www.99api.com/'],
   ['ecapi','喵有券 ecapi','타오바오 제휴 상품·쿠폰 조회 (해당 없음)','🧪','검색·가격 API','https://www.ecapi.cn/'],
@@ -190,7 +192,7 @@ function link(it) {
 }
 function card(it) {
   const c = el('div', 'card'), a = link(it), t = el('div', 'thumb', it.icon), n = el('div', 'nm');
-  if (["aliimg", "alipay", "aliprice", "api99", "apify", "apify2", "bankapi", "basis", "bland", "board", "bonded", "brevo", "catalog", "changed", "cn", "cnstatus", "cperr", "cpstats", "ecapi", "ecdata", "elim", "elimbill", "fin", "finweb", "firecrawl", "gcloud", "github", "history", "hometax", "judge", "kdniao", "logistics", "lotte", "navermail", "open1688", "optimize", "order1688", "otc", "po", "printst", "railway", "rec", "replace", "review", "reviewall", "reviewweb", "s1688", "savings", "ship", "slack", "smartstore", "solapi", "solcost", "solution", "sourcing", "stock", "supmap", "t17", "tailscale", "taobao", "taoworld", "tbglobal", "tmapi", "todo", "track", "trackweb", "unipass", "utransfer", "verdict", "w_cnio", "w_import", "w_out", "w_pay", "w_ship", "w_stock"].includes(it.id)) { const i = new Image(); i.alt = ''; i.onload = () => t.replaceChildren(i); i.src = `thumbs/${it.id}.png`; }
+  if (["aliimg", "alipay", "aliprice", "api99", "apify", "apify2", "bankapi", "basis", "bland", "board", "bonded", "brevo", "catalog", "changed", "cn", "cnstatus", "cperr", "cpstats", "daji", "ecapi", "ecdata", "elim", "elimbill", "fin", "finweb", "firecrawl", "gcloud", "github", "history", "hometax", "judge", "kdniao", "logistics", "lotte", "navermail", "open1688", "optimize", "order1688", "orderapp", "orderguide", "otc", "po", "printst", "railway", "rec", "replace", "review", "reviewall", "reviewweb", "s1688", "savings", "ship", "slack", "smartstore", "solapi", "solcost", "solution", "sourcing", "stock", "supmap", "t17", "tailscale", "taobao", "taoworld", "tbglobal", "tmapi", "todo", "track", "trackweb", "unipass", "utransfer", "verdict", "w_cnio", "w_import", "w_out", "w_pay", "w_ship", "w_stock"].includes(it.id)) { const i = new Image(); i.alt = ''; i.onload = () => t.replaceChildren(i); i.src = `thumbs/${it.id}.png`; }
   n.append(el('b', '', it.name), el('small', '', it.desc)); a.append(t, n); c.append(a);
   if (it.url in status) c.append(el('span', 'dot ' + (status[it.url] ? 'ok' : 'down')));
   const s = el('button', 'star' + (fav.includes(it.id) ? ' on' : ''), fav.includes(it.id) ? '★' : '☆'); s.title = '자주 쓰는 것으로 지정';
