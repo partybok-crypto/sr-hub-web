@@ -22,7 +22,39 @@ h1 b{color:var(--blue)}
 .ib:hover{opacity:1;background:var(--chip)}
 .ib svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ib .dot{position:absolute;right:8px;top:8px;width:10px;height:10px;border-radius:50%;background:#ff5a4f;border:2px solid var(--bg)}
-.tabs{display:flex;gap:10px;margin:18px 0 18px;flex-wrap:wrap}
+[hidden]{display:none!important}
+.top{flex-wrap:wrap}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}
+.seg,.views{display:flex;background:var(--chip);border-radius:12px;padding:3px}
+:root[data-theme=light] .seg,:root[data-theme=light] .views{border:1px solid var(--line)}
+.seg button,.views button{border:0;background:none;color:var(--text);border-radius:9px;padding:8px 14px;font-weight:700;font-size:14px;opacity:.72}
+.views button{padding:9px 18px;font-size:clamp(14px,1.25vw,18px)}
+.seg button.on,.views button.on{background:var(--blue);color:#fff;opacity:1}
+.tbtn{border:1px solid var(--line);background:var(--chip);color:var(--text);border-radius:11px;padding:9px 14px;font-weight:700;font-size:14px}
+.tbtn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.tbtn.on{outline:2px solid var(--blue)}
+.vsep{width:1px;align-self:stretch;background:var(--line);margin:4px 4px}
+.card .img img.m{object-fit:contain;object-position:center;background:var(--ph)}
+.vpanel{display:grid;gap:14px}
+.sec h3{margin:6px 0 10px;font-size:clamp(17px,1.5vw,22px);font-weight:800}.sec h3 small{font-weight:600;color:var(--sub);font-size:.72em;margin-left:8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.tile{display:flex;align-items:center;gap:10px;background:var(--bar);color:#fff;border-radius:12px;padding:12px 14px;font-weight:700;font-size:15px;min-height:52px}
+.tile:hover{box-shadow:0 0 0 2px var(--blue)}.tile i{font-style:normal;font-size:20px}.tile span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fcard{background:var(--chip);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.fcard h3{margin:0;font-size:clamp(17px,1.5vw,22px);font-weight:800}.fcard p{margin:4px 0 12px;color:var(--sub);font-size:14px}
+.steps{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.step2{flex:1 1 200px;min-width:170px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.step2 b{display:block;font-size:12.5px;color:var(--blue);margin-bottom:7px;letter-spacing:.02em}
+.arr{align-self:center;color:var(--sub);font-size:22px;font-weight:800}
+.chip{display:block;margin:5px 0;padding:7px 10px;border-radius:9px;background:var(--chip);border:1px solid var(--line);font-size:14px;font-weight:600}
+a.chip:hover{border-color:var(--blue);color:var(--blue)}
+.note2{color:var(--sub);font-size:13px;margin:2px 2px 0}
+.arch{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14.5px}
+.arch th{text-align:left;color:var(--sub);font-size:12.5px;padding:0 12px 2px;font-weight:700}
+.arch td{background:var(--chip);padding:11px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);vertical-align:top}
+.arch td:first-child{border-left:1px solid var(--line);border-radius:12px 0 0 12px;font-weight:800}.arch td:last-child{border-right:1px solid var(--line);border-radius:0 12px 12px 0}
+.arch a:hover{color:var(--blue)}.badge{display:inline-block;padding:2px 8px;border-radius:8px;background:var(--bar2);color:#fff;font-size:12px;font-weight:700;margin:0 4px 3px 0}
+@media(max-width:700px){.arch thead{display:none}.arch,.arch tbody,.arch tr,.arch td{display:block}.arch td{border:1px solid var(--line)!important;border-radius:0!important;border-bottom:0!important}.arch td:first-child{border-radius:12px 12px 0 0!important}.arch td:last-child{border-radius:0 0 12px 12px!important;border-bottom:1px solid var(--line)!important}.arch tr{margin-bottom:8px}}
+.tabs{display:flex;gap:10px;margin:18px 0 18px;flex-wrap:wrap;align-items:center}
 .tab{border:0;background:var(--chip);color:var(--text);border-radius:12px;padding:11px 22px;font-size:clamp(15px,1.3vw,19px);font-weight:700}
 :root[data-theme=light] .tab{border:1px solid var(--line)}
 .tab.on{background:var(--blue);color:#fff;border-color:var(--blue)}
@@ -78,6 +110,7 @@ label.f{display:block;font-size:13px;color:var(--sub);margin:12px 4px 4px}
 .sw{display:flex;gap:8px;padding:6px 12px}.sw button{flex:1;border:1px solid var(--line);background:none;border-radius:10px;padding:10px;font-weight:700}.sw button.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#fff;color:#0f172a;padding:11px 18px;border-radius:12px;font-weight:700;z-index:60;box-shadow:0 8px 30px rgba(0,0,0,.4)}
 @media(max-width:899px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{height:auto;aspect-ratio:1.3}}
+@media(max-width:700px){.top .tools{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;margin-left:0;padding-bottom:2px}.tools>*{flex:0 0 auto}.vsep{display:none}.tabs{margin:10px 0 12px}}
 @media(max-width:560px){.wrap{padding:16px 12px 30px}.grid{gap:10px}.card{aspect-ratio:1.18}.card .bar{padding-right:46px;height:46px}.card .nm{font-size:16px}.more{width:44px;height:46px}.more svg{width:22px;height:22px}.tab{padding:9px 14px;font-size:14px}.shade{padding:5vh 8px 8px}.ib{width:42px;height:42px}}
 </style>
 </head>
@@ -85,6 +118,7 @@ label.f{display:block;font-size:13px;color:var(--sub);margin:12px 4px 4px}
 <div class="wrap">
   <div class="top">
     <h1><b>SR</b> 업무 허브</h1>
+    <div class="tools" id="tools"></div>
     <div class="icons">
       <button class="ib" id="bSearch" aria-label="검색 (Ctrl+K)" title="검색 (Ctrl+K)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
       <button class="ib" id="bSet" aria-label="설정" title="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><i class="dot" id="alertDot" hidden></i></button>
@@ -93,11 +127,13 @@ label.f{display:block;font-size:13px;color:var(--sub);margin:12px 4px 4px}
   <div class="tabs" id="tabs"></div>
   <div id="editbar" hidden></div>
   <main class="grid" id="grid"></main>
+  <section class="vpanel" id="panel" hidden></section>
 </div>
 <div id="layer"></div>
 <script>
 const MODE = 'public';
 const SHOTS = ["bonded", "china", "cn", "fin", "logi", "order", "price", "ship", "stock", "track"];
+const SHOTS_M = ["bonded", "china", "cn", "logi", "order"];  // 모바일 화면 미리보기가 있는 대표 카드(공개판 빌드가 채운다)
 // [id, 이름, 설명, 아이콘, 분류, 주소, 썸네일]
 const BASE = [
   ['hub','쿠팡 서플라이어 허브','발주 확인·확정','🛒','발주·소싱','https://supplier.coupang.com/'],
@@ -233,6 +269,45 @@ const GROUPS = [
   ['pc','PC 도구',['deck','widget','todo','vpn','usvpnon','usvpnoff','srai','remote']],
   ['arch','보관함',[]],
 ];
+// 연결 지도: [제목, 설명, [[단계 이름, [[표시 이름, 허브 바로가기 id(있으면 누르면 열림)], ...]], ...]]  (각 프로그램 README·코드 근거, 2026-12-24)
+const MAP = [
+  {t:'발주 → 구매 → 확정', s:'시트·증빙을 읽어 발주를 검토하고 쿠팡 확정까지 처리한다', steps:[
+    ['읽는 자료', [['통합 시트의 주문·알리페이 원본','all'],['발주 시트·단가표','po'],['배송현황 수집 파일','logistics'],['알리페이 내보내기·1688 원화 내역']]],
+    ['처리 (발주확정)', [['발주: 쿠팡 미확정 발주서 ↔ SKU 대조','orderapp'],['발주검토: 구매·단가표·증빙 대조','review'],['발주확정: 날짜별 수량 검토','orderapp']]],
+    ['결과', [['쿠팡 확정'],['로젠·롯데 운송장','logen'],['쉽먼트','ship'],['시트 기록']]]]},
+  {t:'단가표 · 상품DB', s:'구매·출고 대장으로 상품별 원가를 만들고 단가표 판정에 쓴다', steps:[
+    ['읽는 자료', [['구매대장 시트 (2018~)'],['출고대장 시트 (2018~)']]],
+    ['처리 (상품DB)', [['대장 합치기 → ledger.db','basis'],['원가 연결: 구매·결제·쿠팡입고·해상운임'],['후보·판정','judge']]],
+    ['결과', [['단가표 탭 판정(J열)·파티복재무 fill_price(S~AL)','po'],['발주 판단 카드·확인 목록'],['단가표 최적화·전체 상품 화면','optimize']]]]},
+  {t:'파티복 재무', s:'쿠팡 정산·중국 결제·이체를 모아 월별 손익을 만든다', steps:[
+    ['읽는 자료', [['쿠팡 현황판: 손익시트·정산리스트'],['발주 시트 결제 → 중국결제'],['결제요청 → 중국이체'],['은행·카드 내역 원본']]],
+    ['처리', [['파티복 재무 (이 PC)','fin'],['누적 기록','rec']]],
+    ['결과', [['통합 시트 (1개 유지)','all'],['현황판','board'],['밖에서 보는 읽기 전용판','finweb']]]]},
+  {t:'재고 · 입고 · 픽업', s:'전사재고 시트를 읽고, 입고함·확인 기록은 서버에 둔다', steps:[
+    ['읽는 자료', [['전사재고 본사재고 시트 (현재고·상품명)'],['본사재고 이전 내역 (읽기 전용)']]],
+    ['처리 (재고관리)', [['재고관리 · 스캔 입력','stock'],['신속재고','w_quick'],['라벨 인쇄','printst']]],
+    ['저장', [['서버 SQLite 입고함·확인 상태'],['본사출고 시트 "본사 픽업" 기록']]]]},
+  {t:'박스 측정', s:'카메라로 재서 운임까지 계산하고 저장한다', steps:[
+    ['입력', [['카메라 2대·전자저울']]],
+    ['처리 (Smart Packing)', [['박스측정 → 롯데택배 규격·예상 택배비','box']]],
+    ['저장', [['이 PC 로컬 DB·포장 사진'],['(선택) Google Drive·Sheets 동기화']]]]},
+  {t:'허브 열기 방식', s:'공개 허브에서 누르면 이 PC의 프로그램이 열린다', steps:[
+    ['화면', [['SR 업무 허브 (Railway 공개판)','hub']]],
+    ['연결', [['연결 설정 링크(#s=) → 사내 주소 저장'],['이 PC 로컬 허브(5240) → /go·/open']]],
+    ['실행', [['스트림덱 SR 폴더 .bat → 프로그램 실행','deck'],['사내 Railway 앱·시트로 이동']]]]},
+];
+// 구조도: [프로그램, [실행 위치...], 저장·연동, 허브 id]
+const ARCH = [
+  ['SR 업무 허브', ['Railway 공개판','이 PC 5240'], '설정·즐겨찾기·최근은 브라우저(srhub_*). 사내 주소는 연결 링크로만 전달', 'hub'],
+  ['쿠팡 발주 관리 (발주확정)', ['이 PC 5268','저장 자료 5269(읽기 전용)'], '통합 시트·발주 시트, work/·runs/·confirmed_history.json, 외부: Elim·TMAPI·DAJI 호출 한도', 'orderapp'],
+  ['발주 검토', ['Railway(읽기 전용)','이 PC 5200 전체 기능(임시 주소)'], '저장된 판정 결과 + 단가표·배송현황 원본', 'reviewall'],
+  ['단가표 · 상품DB', ['이 PC (상품DB 폴더)'], 'db/ledger.db, 결과/*.csv, 구매·출고대장 시트, 발주 시트 단가표 탭', 'basis'],
+  ['파티복 재무', ['이 PC 5210','Railway(읽기 전용)'], 'data/*.csv·json, 통합 시트(1개), 누적 기록 records.json', 'fin'],
+  ['배송조회', ['이 PC 5230','Railway'], '구글 시트 + 택배사 조회(로젠·롯데·17TRACK)', 'trackweb'],
+  ['재고관리', ['Railway (폰 스캔)','이 PC 5100'], '전사재고·본사출고 시트 + 서버 SQLite(/data 볼륨)', 'stock'],
+  ['반출관리', ['Railway','이 PC'], '서버 DB와 이 PC bonded.db 는 별개(최신 건이 다를 수 있음)', 'bonded'],
+  ['박스측정', ['이 PC (Smart Packing)'], '로컬 DB·사진, 선택: Drive·Sheets 동기화', 'box'],
+];
 const CATS = ['전체','발주·구매','물류·재고','재무·관리'];
 const IS_PUBLIC = MODE === 'public';
 const $ = s => document.querySelector(s);
@@ -240,7 +315,7 @@ const load = (k, d) => { try { return JSON.parse(localStorage.getItem('srhub_' +
 const save = (k, v) => localStorage.setItem('srhub_' + k, JSON.stringify(v));
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 let fav = load('fav', ['verdict','stock','bonded']), recent = load('recent', []), mine = load('mine', []), links = load('links', {});
-let layout = load('layout', null), cat = '전체', edit = false, sheetUrl = '', urgent = [];
+let layout = load('layout', null), view = 'links', shotMode = load('shotmode', 'pc'), cat = '전체', edit = false, sheetUrl = '', urgent = [];
 
 // ── 배치(layout): 대표 카드·세부 바로가기·설정 묶음·이름/주소 수정. 저장되지 않은 항목은 기본 배치로 채운다
 const defaultLayout = () => ({v: 1, edits: {}, reps: REPS.map(([id,name,c,main,mainLocal,kids,blur]) => ({id,name,cat:c,main,mainLocal,kids:[...kids],blur:!!blur})),
@@ -275,6 +350,8 @@ const where = id => { const r = layout.reps.find(x => x.kids.includes(id)); if (
 const repMain = r => { for (const id of [IS_PUBLIC ? null : r.mainLocal, r.main, r.mainLocal, ...r.kids]) { const it = id && byId(id); if (it && it.url) return it; } return null; };
 const shotUrl = r => r.shot || (MODE === 'public' ? `shots/${r.id}.webp` : `/static/shots/${r.id}.png`);
 const hasShot = r => r.shot || !SHOTS || SHOTS.includes(r.id);
+const shotUrlM = r => r.shot || (MODE === 'public' ? `shots/${r.id}_m.webp` : `/static/shots/${r.id}_m.png`);
+const hasShotM = r => !r.shot && (!SHOTS_M || SHOTS_M.includes(r.id));
 
 // ── 열기
 function toast(t) { const d = el('div', 'toast', t); document.body.append(d); setTimeout(() => d.remove(), 2600); }
@@ -294,7 +371,11 @@ function anchor(it, cls) {
 const ICO = '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
 function card(r) {
   const main = repMain(r), c = el('div', 'card'), a = anchor(main, 'main'), img = el('div', 'img');
-  if (hasShot(r)) { const i = new Image(); i.alt = ''; i.draggable = false; if (r.blur) i.className = 'blur'; i.onload = () => { img.querySelector('.ph')?.remove(); img.prepend(i); }; i.src = shotUrl(r); }
+  if (hasShot(r)) {
+    const i = new Image(); i.alt = ''; i.draggable = false; if (r.blur) i.className = 'blur';
+    i.onload = () => { img.querySelector('.ph')?.remove(); img.prepend(i); };
+    if (shotMode === 'm' && hasShotM(r)) { i.classList.add('m'); i.onerror = () => { i.onerror = null; i.classList.remove('m'); i.src = shotUrl(r); }; i.src = shotUrlM(r); } else i.src = shotUrl(r);
+  }
   img.append(el('div', 'ph', (byId(r.main) || {}).icon || '📁'));
   const bar = el('div', 'bar'); bar.append(el('div', 'nm', r.name)); a.append(img, bar); c.append(a);
   if (edit) {
@@ -309,15 +390,67 @@ function card(r) {
   }
   return c;
 }
+const VIEWS = [['links','바로가기'],['sites','사이트'],['map','연결 지도'],['arch','구조도']];
+function renderTools() {
+  const tl = $('#tools'); tl.replaceChildren();
+  if (view === 'links') {
+    const sg = el('div', 'seg');
+    for (const [k, n] of [['pc','PC 화면'],['m','모바일 화면']]) { const b = el('button', shotMode === k ? 'on' : '', n); b.onclick = () => { shotMode = k; save('shotmode', k); render(); }; sg.append(b); }
+    tl.append(sg);
+  }
+  const dark = document.documentElement.dataset.theme !== 'light';
+  const th = el('button', 'tbtn', dark ? '밝은 테마' : '어두운 테마'); th.onclick = () => { setTheme(dark ? 'light' : 'dark'); renderTools(); }; tl.append(th);
+  if (view === 'links') { const eb = el('button', 'tbtn' + (edit ? ' on' : ''), edit ? '편집 끝' : '순서 편집'); eb.onclick = () => { edit = !edit; render(); }; tl.append(eb); }
+  const ab = el('button', 'tbtn pri', '＋ 바로가기 추가'); ab.onclick = () => addShortcut(); tl.append(ab);
+}
+function chipFor(label, id) {
+  const it = id && byId(id);
+  if (it && it.url) { const a = anchor(it, 'chip'); a.textContent = label; return a; }
+  return el('div', 'chip', label);
+}
+function sitesPanel(p) {
+  for (const [k, name] of GROUPS.map(g => [g[0], g[1]])) {
+    const ids = (layout.groups[k] || []).filter(id => byId(id)); if (!ids.length) continue;
+    const s = el('div', 'sec'); s.append(el('h3', '', name)); const g = el('div', 'tiles');
+    for (const id of ids) { const it = byId(id), a = anchor(it, 'tile'); a.append(el('i', '', it.icon || '🔗'), el('span', '', it.name)); g.append(a); }
+    s.append(g); p.append(s);
+  }
+  p.append(el('div', 'note2', '메인 화면에 올리려면 설정(⚙)의 각 묶음에서 "메인에 올리기"를 누르세요.'));
+}
+function mapPanel(p) {
+  for (const f of MAP) {
+    const c = el('div', 'fcard'); c.append(el('h3', '', f.t), el('p', '', f.s)); const row = el('div', 'steps');
+    f.steps.forEach(([h, chips], i) => { if (i) row.append(el('div', 'arr', '→')); const s = el('div', 'step2'); s.append(el('b', '', h)); for (const [l, id] of chips) s.append(chipFor(l, id)); row.append(s); });
+    c.append(row); p.append(c);
+  }
+  p.append(el('div', 'note2', '각 프로그램의 README·코드를 근거로 정리한 연결입니다(2026-12-24). 바뀌면 hub.html 의 MAP 을 고칩니다.'));
+}
+function archPanel(p) {
+  const t = el('table', 'arch'), hd = el('thead'), tr = el('tr'); for (const h of ['프로그램','실행 위치','저장 · 연동']) tr.append(el('th', '', h)); hd.append(tr); t.append(hd);
+  const tb = el('tbody');
+  for (const [name, where_, store, id] of ARCH) {
+    const r = el('tr'), a = chipFor(name, id); const td = el('td'); if (a.tagName === 'A') { a.className = ''; } else a.className = ''; td.append(a); r.append(td);
+    const w = el('td'); for (const x of where_) w.append(el('span', 'badge', x)); r.append(w); r.append(el('td', '', store)); tb.append(r);
+  }
+  t.append(tb); p.append(t);
+  p.append(el('div', 'note2', 'README·코드 기준(2026-12-24). 바뀌면 hub.html 의 ARCH 를 고칩니다.'));
+}
 function render() {
   const tabs = $('#tabs'); tabs.replaceChildren();
-  for (const t of CATS) { const b = el('button', 'tab' + (t === cat ? ' on' : ''), t); b.onclick = () => { cat = t; render(); }; tabs.append(b); }
-  const g = $('#grid'); g.replaceChildren();
-  const list = layout.reps.filter(r => !r.hidden && (cat === '전체' || r.cat === cat));
-  list.forEach(r => g.append(card(r)));
-  if (edit) { const n = el('button', 'card new'); n.append(el('div', 'img', '＋'), (() => { const b = el('div', 'bar'); b.append(el('div', 'nm', '대표 카드 추가')); return b; })()); n.onclick = () => addRep(); g.append(n); }
-  const eb = $('#editbar'); eb.hidden = !edit; eb.className = edit ? 'editbar' : '';
-  if (edit) { eb.replaceChildren(el('span', '', '편집 중 — 카드를 끌어 순서를 바꾸고, ✎ 로 이름·링크·세부 메뉴·미리보기를 고칩니다'), (() => { const b = el('button', '', '완료'); b.onclick = () => { edit = false; render(); }; return b; })()); }
+  const vg = el('div', 'views');
+  for (const [k, n] of VIEWS) { const b = el('button', k === view ? 'on' : '', n); b.onclick = () => { view = k; edit = false; render(); }; vg.append(b); }
+  tabs.append(vg);
+  if (view === 'links') { tabs.append(el('span', 'vsep')); for (const t of CATS) { const b = el('button', 'tab' + (t === cat ? ' on' : ''), t); b.onclick = () => { cat = t; render(); }; tabs.append(b); } }
+  renderTools();
+  const g = $('#grid'), p = $('#panel'); g.replaceChildren(); p.replaceChildren(); g.hidden = view !== 'links'; p.hidden = view === 'links';
+  if (view === 'sites') sitesPanel(p); else if (view === 'map') mapPanel(p); else if (view === 'arch') archPanel(p);
+  else {
+    const list = layout.reps.filter(r => !r.hidden && (cat === '전체' || r.cat === cat));
+    list.forEach(r => g.append(card(r)));
+    if (edit) { const n = el('button', 'card new'); n.append(el('div', 'img', '＋'), (() => { const b = el('div', 'bar'); b.append(el('div', 'nm', '대표 카드 추가')); return b; })()); n.onclick = () => addRep(); g.append(n); }
+  }
+  const eb = $('#editbar'); eb.hidden = !(edit && view === 'links'); eb.className = edit ? 'editbar' : '';
+  if (edit && view === 'links') { eb.replaceChildren(el('span', '', '편집 중 — 카드를 끌어 순서를 바꾸고, ✎ 로 이름·링크·세부 메뉴·미리보기를 고칩니다'), (() => { const b = el('button', '', '완료'); b.onclick = () => { edit = false; render(); }; return b; })()); }
   $('#alertDot').hidden = !urgent.length;
 }
 function moveRep(from, to) {
