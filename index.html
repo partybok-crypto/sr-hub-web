@@ -77,6 +77,7 @@ const BASE = [
   ['solcost','솔루션 비용','발주 판정 v2 탭','🧾','발주·소싱',''],
   ['buylog','구매대장','2018년부터 구매 이력','🧾','발주·소싱',''],
   ['review','발주 검토 프로그램','결제 검토·상품 검색·발주서 검토','🔎','단가표·판매처','local:'],
+  ['orderview','단가표·상품DB (저장 자료)','발주 관리의 단가표 최적화·매칭률 · 읽기 전용','📊','단가표·판매처','local:'],
   ['catalog','전체 상품','단가표 전체를 사진으로 보기','🖼️','단가표·판매처','local:'],
   ['history','구매 이력','팀원 구매 결과 대조','🗂️','단가표·판매처','local:'],
   ['optimize','단가표 최적화','죽은 링크·더 싼 곳 찾기','📉','단가표·판매처','local:'],
@@ -192,7 +193,7 @@ function link(it) {
 }
 function card(it) {
   const c = el('div', 'card'), a = link(it), t = el('div', 'thumb', it.icon), n = el('div', 'nm');
-  if (["aliimg", "alipay", "aliprice", "api99", "apify", "apify2", "bankapi", "basis", "bland", "board", "bonded", "brevo", "catalog", "changed", "cn", "cnstatus", "cperr", "cpstats", "daji", "ecapi", "ecdata", "elim", "elimbill", "fin", "finweb", "firecrawl", "gcloud", "github", "history", "hometax", "judge", "kdniao", "logistics", "lotte", "navermail", "open1688", "optimize", "order1688", "orderapp", "orderguide", "otc", "po", "printst", "railway", "rec", "replace", "review", "reviewall", "reviewweb", "s1688", "savings", "ship", "slack", "smartstore", "solapi", "solcost", "solution", "sourcing", "stock", "supmap", "t17", "tailscale", "taobao", "taoworld", "tmapi", "todo", "track", "trackweb", "unipass", "utransfer", "verdict", "w_cnio", "w_import", "w_out", "w_pay", "w_ship", "w_stock"].includes(it.id)) { const i = new Image(); i.alt = ''; i.onload = () => t.replaceChildren(i); i.src = `thumbs/${it.id}.webp`; }
+  if (["aliimg", "alipay", "aliprice", "api99", "apify", "apify2", "bankapi", "basis", "bland", "board", "bonded", "brevo", "catalog", "changed", "cn", "cnstatus", "cperr", "cpstats", "daji", "ecapi", "ecdata", "elim", "elimbill", "fin", "finweb", "firecrawl", "gcloud", "github", "history", "hometax", "judge", "kdniao", "logistics", "lotte", "navermail", "open1688", "optimize", "order1688", "orderapp", "orderguide", "orderview", "otc", "po", "printst", "railway", "rec", "replace", "review", "reviewall", "reviewweb", "s1688", "savings", "ship", "slack", "smartstore", "solapi", "solcost", "solution", "sourcing", "stock", "supmap", "t17", "tailscale", "taobao", "taoworld", "tmapi", "todo", "track", "trackweb", "unipass", "utransfer", "verdict", "w_cnio", "w_import", "w_out", "w_pay", "w_ship", "w_stock"].includes(it.id)) { const i = new Image(); i.alt = ''; i.onload = () => t.replaceChildren(i); i.src = `thumbs/${it.id}.webp`; }
   n.append(el('b', '', it.name), el('small', '', it.desc)); a.append(t, n); c.append(a);
   if (it.url === 'local:') { c.classList.add('pc'); c.append(el('span', 'pcTag', '이 PC 전용')); }
   if (it.url in status) c.append(el('span', 'dot ' + (status[it.url] ? 'ok' : 'down')));
