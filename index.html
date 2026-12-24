@@ -148,16 +148,16 @@ const BASE = [
   ['changed','판매처 변경 내역','발주 판정 v2 탭','🔀','발주·소싱',''],
   ['solcost','솔루션 비용','발주 판정 v2 탭','🧾','발주·소싱',''],
   ['buylog','구매대장','2018년부터 구매 이력','🧾','발주·소싱',''],
-  ['review','발주 검토 프로그램','결제 검토·상품 검색·발주서 검토','🔎','단가표·판매처','http://127.0.0.1:5240/go/review'],
+  ['review','발주 검토 프로그램','결제 검토·상품 검색·발주서 검토','🔎','단가표·판매처',''],
   ['orderview','단가표·상품DB (저장 자료)','발주 관리의 단가표 최적화·매칭률 · 읽기 전용','📊','단가표·판매처','http://127.0.0.1:5240/go/orderview'],
-  ['catalog','전체 상품','단가표 전체를 사진으로 보기','🖼️','단가표·판매처','http://127.0.0.1:5240/go/catalog'],
-  ['history','구매 이력','팀원 구매 결과 대조','🗂️','단가표·판매처','http://127.0.0.1:5240/go/history'],
-  ['optimize','단가표 최적화','죽은 링크·더 싼 곳 찾기','📉','단가표·판매처','http://127.0.0.1:5240/go/optimize'],
-  ['judge','후보 판정','대체·더 싼 판매처 맞다/아니다','⚖️','단가표·판매처','http://127.0.0.1:5240/go/judge'],
-  ['replace','대체 판매처','죽은 링크 후보 보기','🔁','단가표·판매처','http://127.0.0.1:5240/go/replace'],
-  ['savings','구매 성과','절감액 계산','📈','단가표·판매처','http://127.0.0.1:5240/go/savings'],
-  ['solution','솔루션·결제 현황','Elim·TMAPI 비용과 상태','💳','단가표·판매처','http://127.0.0.1:5240/go/solution'],
-  ['reviewweb','발주 검토 웹','밖에서 보는 테스트판','🌐','단가표·판매처','http://127.0.0.1:5240/go/web'],
+  ['catalog','전체 상품','단가표 전체를 사진으로 보기','🖼️','단가표·판매처',''],
+  ['history','구매 이력','팀원 구매 결과 대조','🗂️','단가표·판매처',''],
+  ['optimize','단가표 최적화','죽은 링크·더 싼 곳 찾기','📉','단가표·판매처',''],
+  ['judge','후보 판정','대체·더 싼 판매처 맞다/아니다','⚖️','단가표·판매처',''],
+  ['replace','대체 판매처','죽은 링크 후보 보기','🔁','단가표·판매처',''],
+  ['savings','구매 성과','절감액 계산','📈','단가표·판매처',''],
+  ['solution','솔루션·결제 현황','Elim·TMAPI 비용과 상태','💳','단가표·판매처',''],
+  ['reviewweb','발주 검토 웹','밖에서 보는 테스트판','🌐','단가표·판매처',''],
   ['reviewall','발주 검토 (밖에서·전체 기능)','이 PC 실시간 · 임시 주소','🛰️','단가표·판매처',''],
   ['s1688','1688','중국 도매 구매','🏭','중국 구매·결제','https://www.1688.com/'],
   ['taobao','타오바오','중국 구매','🛍️','중국 구매·결제','https://www.taobao.com/'],
@@ -189,7 +189,7 @@ const BASE = [
   ['t17','17TRACK','중국 송장 자동 추적','🛰️','수입·통관','https://www.17track.net/'],
   ['w_import','수입현황','수입 진행','🌊','수입·통관',''],
   ['w_doc','수입서류 변환','서류 양식','📑','수입·통관',''],
-  ['track','배송조회','송장번호로 찾기·지연 확인','🔍','배송·출고','http://127.0.0.1:5230'],
+  ['track','배송조회','송장번호로 찾기·지연 확인','🔍','배송·출고',''],
   ['trackweb','배송조회 (밖에서)','읽기 전용 시험판','📡','배송·출고',''],
   ['logistics','배송현황 물류 화면','중국→지사·국내 택배·요금표 (인터넷)','🛰️','배송·출고',''],
   ['cperr','쿠팡 입고오류','회송·수량 오류, 회수 기한','🚨','배송·출고',''],
@@ -206,9 +206,9 @@ const BASE = [
   ['printst','라벨 인쇄 스테이션','재고관리 인쇄 화면','🖨️','재고',''],
   ['w_stock','전사재고','전 창고 재고','🗃️','재고',''],
   ['w_quick','신속재고','빠른 재고 확인','⚡','재고',''],
-  ['fin','파티복 재무','현금흐름·받을 돈·대출','💰','재무·정산','http://127.0.0.1:5240/go/fin'],
+  ['fin','파티복 재무','현금흐름·받을 돈·대출','💰','재무·정산',''],
   ['finweb','파티복 재무 (밖에서)','읽기 전용 시험판','🌍','재무·정산',''],
-  ['rec','누적 기록','결정·확인한 내용','📒','재무·정산','http://127.0.0.1:5240/go/rec'],
+  ['rec','누적 기록','결정·확인한 내용','📒','재무·정산',''],
   ['board','현황판','손익·정산리스트','📊','재무·정산',''],
   ['all','통합 시트','재무·정산·발주·택배','🗂️','재무·정산',''],
   ['tax','홈택스 업무','홈택스 자료 자동 수집','🏛️','재무·정산','http://127.0.0.1:5240/open/hometax'],
@@ -248,7 +248,7 @@ const BASE = [
 const FLOW = [['① 소싱·발주',['sourcing','hub','baljoo','verdict','poup','review']],['② 구매·원가',['po','optimize','judge','elim','tmapi','s1688','taobao','alipay','buylog']],['③ 수입·통관',['ship','track','bonded','sea','unipass']],['④ 재고·출고',['stock','box','logen','lotte','shiplog']],['⑤ 정산·재무',['fin','board','all','tax','hometax','rec']]];
 // ── 대표 카드: [id, 이름, 분류, 대표 바로가기, 이 PC 에서 우선할 바로가기(없으면 null), [세부 바로가기], 미리보기 흐림(개인정보)]
 const REPS = [
-  ['order','발주 관리','발주·구매','orderapp',null,['hub','baljoo','orderapp','orderguide','poup','review','reviewweb','reviewall','verdict'],0],
+  ['order','발주 관리','발주·구매','review',null,['hub','baljoo','orderapp','orderguide','poup','review','reviewweb','reviewall','verdict'],0],
   ['stock','재고관리','물류·재고','stock',null,['stock','printst','w_stock','w_quick'],0],
   ['bonded','반출관리','물류·재고','bonded',null,['bonded','ship','sea','seaai','unipass','w_import','w_doc'],0],
   ['price','단가표','발주·구매','po',null,['po','orderview','catalog','history','optimize','judge','replace','savings','solution','basis','changed','solcost'],0],
@@ -358,6 +358,11 @@ function toast(t) { const d = el('div', 'toast', t); document.body.append(d); se
 function launch(it, e) {
   if (!it || !it.url) { e && e.preventDefault(); toast(IS_PUBLIC ? '연결이 없습니다. 스트림덱 허브 버튼으로 열거나 연결 설정 링크를 한 번 열어 주세요.' : '주소가 없습니다.'); return; }
   recent = [it.id, ...recent.filter(x => x !== it.id)].slice(0, 20); save('recent', recent);
+  if (IS_PUBLIC && /^http:\/\/127\.0\.0\.1:(5240|5230)\//.test(it.url) && e) {  // 이 PC 의 허브가 켜져 있을 때만 연다(꺼져 있으면 안내)
+    e.preventDefault(); const w = window.open('', '_blank');
+    fetch('http://127.0.0.1:5240/health', {mode: 'no-cors'}).then(() => { if (w) w.location = it.url; }).catch(() => { if (w) w.close(); toast(it.name + ': 이 PC에서만 열리는 프로그램입니다(이 PC의 허브가 꺼져 있습니다).'); });
+    return;
+  }
   if (it.url.startsWith('run:')) { e && e.preventDefault(); fetch('/api/run/' + it.url.slice(4), {method:'POST', headers:{'X-App':'pbf'}}).then(r => { if (!r.ok) throw 0; toast(it.name + ' 실행'); }).catch(() => toast(it.name + ' 실행에 실패했습니다.')); }
 }
 function anchor(it, cls) {
